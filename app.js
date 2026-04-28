@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupLoginForm();
     setupLeaveForm();
     setupNotifications();
+    setupResponsiveMenu();
 
     // Only load data if logged in
     if (currentUser) {
@@ -281,6 +282,48 @@ function switchSection(sectionId) {
         renderPendingLeavesTable();
     }
     if (sectionId === 'leaves') renderLeaveTable();
+}
+
+function setupResponsiveMenu() {
+    const sidebar = document.querySelector('.sidebar');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    if (!sidebar || !sidebarToggle || !sidebarOverlay) return;
+
+    const toggleSidebar = () => {
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+    };
+
+    const closeSidebar = () => {
+        sidebar.classList.remove('active');
+        sidebarOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    };
+
+    sidebarToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleSidebar();
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // Close sidebar when clicking a link on mobile
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 1024) {
+                closeSidebar();
+            }
+        });
+    });
+
+    // Close sidebar on escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSidebar();
+    });
 }
 
 // API Calls

@@ -54,6 +54,9 @@
             </div>
         </div>
     </section>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
 
     <nav class="sidebar" style="display: none;">
         <div class="logo">
@@ -65,38 +68,38 @@
         <ul class="nav-links">
             <li class="nav-item">
                 <a href="#" class="nav-link active" data-section="dashboard">
-                    <i class="fas fa-th-large"></i> Tổng quan
+                    <i class="fas fa-th-large"></i> <span>Tổng quan</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="#" class="nav-link" data-section="attendance">
-                    <i class="fas fa-clock"></i> Chấm Công
+                    <i class="fas fa-clock"></i> <span>Chấm Công</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="#" class="nav-link" data-section="reports">
-                    <i class="fas fa-chart-bar"></i> Báo Cáo
+                    <i class="fas fa-chart-bar"></i> <span>Báo Cáo</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a href="#" class="nav-link" data-section="leaves">
-                    <i class="fas fa-calendar-times"></i> Nghỉ Phép
+                    <i class="fas fa-calendar-times"></i> <span>Nghỉ Phép</span>
                 </a>
             </li>
             <li class="nav-item" id="nav-item-approvals" style="display: none;">
                 <a href="#" class="nav-link" data-section="approvals">
-                    <i class="fas fa-check-double"></i> Phê Duyệt
+                    <i class="fas fa-check-double"></i> <span>Phê Duyệt</span>
                 </a>
             </li>
             <li class="nav-item" id="nav-item-settings">
                 <a href="#" class="nav-link" data-section="settings">
-                    <i class="fas fa-cog"></i> Cài Đặt
+                    <i class="fas fa-cog"></i> <span>Cài Đặt</span>
                 </a>
             </li>
             <li class="nav-item"
                 style="margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
                 <a href="#" class="nav-link" id="btn-logout" style="color: var(--danger);">
-                    <i class="fas fa-sign-out-alt"></i> Đăng Xuất
+                    <i class="fas fa-sign-out-alt"></i> <span>Đăng Xuất</span>
                 </a>
             </li>
         </ul>
@@ -107,9 +110,14 @@
 
     <main class="main-content" style="display: none;">
         <header>
-            <div>
-                <h1 id="page-title">Tổng Quan</h1>
-                <p style="color: var(--text-muted);">Chào mừng trở lại, hôm nay là <span id="current-date"></span></p>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div>
+                    <h1 id="page-title">Tổng Quan</h1>
+                    <p style="color: var(--text-muted);">Chào mừng trở lại, hôm nay là <span id="current-date"></span></p>
+                </div>
             </div>
             <div style="display: flex; align-items: center; gap: 1.5rem;">
                 <!-- Notification Bell -->
@@ -251,15 +259,15 @@
         <!-- Reports Section -->
         <section id="reports" class="section animate-fade-in">
             <div class="glass-card">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <div class="reports-header">
                     <h3>Lịch Sử Chấm Công</h3>
-                    <div style="display: flex; gap: 1rem;">
-                        <input type="date" id="report-date" style="width: auto;">
+                    <div class="reports-controls">
+                        <input type="date" id="report-date">
                         <button class="btn btn-primary" id="btn-view-map" style="background: var(--warning);">
-                            <i class="fas fa-map-marked-alt"></i> Xem Bản Đồ
+                            <i class="fas fa-map-marked-alt"></i> <span>Xem Bản Đồ</span>
                         </button>
                         <button class="btn btn-primary" id="btn-export">
-                            <i class="fas fa-file-export"></i> Xuất Excel
+                            <i class="fas fa-file-export"></i> <span>Xuất Excel</span>
                         </button>
                     </div>
                 </div>
@@ -355,7 +363,7 @@
 
         <!-- Leave Management Section -->
         <section id="leaves" class="section animate-fade-in">
-            <div class="grid-container" style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem;">
+            <div class="leave-grid-container">
                 <!-- Register Leave Form -->
                 <div class="glass-card">
                     <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-calendar-plus"
@@ -363,22 +371,22 @@
                     <form id="leave-form">
                         <div class="form-group">
                             <label>Bắt Đầu</label>
-                            <div style="display: flex; gap: 0.8rem;">
-                                <input type="date" id="leave-start-date" required style="flex: 1.5;">
-                                <div style="display: flex; align-items: center; gap: 0.4rem; flex: 1;">
+                            <div class="datetime-picker-group">
+                                <input type="date" id="leave-start-date" required>
+                                <div class="time-inputs">
                                     <select id="leave-start-hour" class="time-select"></select>
-                                    <span style="font-weight: bold; color: var(--text-muted);">:</span>
+                                    <span class="time-separator">:</span>
                                     <select id="leave-start-minute" class="time-select"></select>
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <label>Kết Thúc</label>
-                            <div style="display: flex; gap: 0.8rem;">
-                                <input type="date" id="leave-end-date" required style="flex: 1.5;">
-                                <div style="display: flex; align-items: center; gap: 0.4rem; flex: 1;">
+                            <div class="datetime-picker-group">
+                                <input type="date" id="leave-end-date" required>
+                                <div class="time-inputs">
                                     <select id="leave-end-hour" class="time-select"></select>
-                                    <span style="font-weight: bold; color: var(--text-muted);">:</span>
+                                    <span class="time-separator">:</span>
                                     <select id="leave-end-minute" class="time-select"></select>
                                 </div>
                             </div>
